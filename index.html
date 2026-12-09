@@ -141,7 +141,7 @@ header.site{background:var(--paper);border-bottom:1px solid var(--line)}
 .thumbs button[aria-current="true"]{border-color:var(--purple)}
 @media (max-width:900px){.thumbs{display:none}}
 .stage-wrap{position:relative;min-width:0}
-.stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;background:#fff;aspect-ratio:4/5}
+.stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;background:#fff;aspect-ratio:1/1.1;max-height:82vh}
 .stage::-webkit-scrollbar{display:none}
 .stage figure{margin:0;flex:0 0 100%;min-width:0;scroll-snap-align:center;position:relative}
 .stage img{width:100%;height:100%;object-fit:cover}
@@ -155,11 +155,11 @@ header.site{background:var(--paper);border-bottom:1px solid var(--line)}
 /* buy box */
 .buy{position:sticky;top:18px}
 .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.buy h1{font-size:clamp(28px,3.1vw,40px);margin:8px 0 10px}
+.buy h1{font-size:clamp(26px,2.8vw,36px);margin:6px 0 8px}
 .rating{display:flex;align-items:center;gap:10px;font-size:14.5px;flex-wrap:wrap}
 .stars{color:var(--ginger);letter-spacing:2px;font-size:16px}
 .rating a{color:var(--ink)}
-.lede{margin:14px 0 18px;font-size:17px;color:var(--ink);max-width:46ch}
+.lede{margin:10px 0 14px;font-size:16.5px;color:var(--ink);max-width:46ch}
 .price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .price .now{font-family:var(--font-display);font-size:34px}
 .price .was{color:var(--ink-soft);text-decoration:line-through;font-size:18px}
@@ -191,9 +191,9 @@ header.site{background:var(--paper);border-bottom:1px solid var(--line)}
 .qty{display:flex;align-items:center;border:2px solid var(--line);background:#fff;border-radius:10px}
 .qty button{width:40px;border:0;background:none;font-size:20px;color:var(--ink);height:100%}
 .qty output{min-width:28px;text-align:center;font-weight:600}
-.cta{flex:1;background:var(--purple);color:#fff;border:0;border-radius:10px;font-weight:600;font-size:17px;padding:16px 18px;transition:background .15s}
+.cta{flex:1;background:var(--purple);color:#fff;border:0;border-radius:10px;font-weight:700;font-size:18px;padding:18px 18px;box-shadow:0 3px 0 var(--purple-deep);transition:background .15s}
 .cta:hover{background:var(--purple-deep)}
-.deliver{margin-top:14px;padding:13px 14px;border-radius:10px;background:var(--paper-2);font-size:14.5px;display:grid;gap:3px}
+.deliver{margin:6px 0 12px;padding:11px 14px;border-radius:10px;background:var(--paper-2);font-size:14.5px;display:grid;gap:3px}
 .deliver strong{font-weight:600}
 .deliver .ok{color:var(--green);font-weight:600}
 .deliver .warn{color:var(--ginger);font-weight:600}
@@ -204,6 +204,10 @@ header.site{background:var(--paper);border-bottom:1px solid var(--line)}
 .quote{margin-top:20px;border-left:3px solid var(--pink);padding:2px 0 2px 16px;font-size:15.5px}
 .quote cite{display:block;font-style:normal;font-size:13.5px;color:var(--ink-soft);margin-top:6px}
 
+.micro{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-soft);margin:10px 0 16px}
+.micro span::before{content:"✓ ";color:var(--green);font-weight:700}
+.sizeline{font-size:14.5px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px}
+.addon-row{margin-bottom:6px}
 /* generic sections */
 section{padding:clamp(44px,7vw,84px) 0}
 .alt{background:var(--paper-2)}
@@ -398,31 +402,17 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
         <span class="stars" aria-hidden="true">★★★★★</span>
         <a href="#reviews"><strong>5.0</strong> from 7 reviews</a>
       </div>
-      <p class="lede">A steel gingerbread kid that glows warm all night, still looks good in daylight, and wears whatever outfit you stick on it.</p>
+      <p class="lede">The Christmas decoration that doesn't deflate by morning. Lit steel, magnetic outfits, stored flat.</p>
 
       <div class="price">
         <span class="now" id="priceNow">$159.00</span>
         <span class="was">$235.00</span>
         <span class="save">Save $76</span>
       </div>
-      <p class="tax">Plug-in lit. Shipping and tax are shown at checkout.</p>
 
-      <ul class="facts">
-        <li>Galvanized steel with a powder-coated finish, so rain, snow and wind are fine.</li>
-        <li>Plug it in and it glows. No blower running all night.</li>
-        <li>Magnetic outfits swap in seconds. It stores flat, under 1″ deep.</li>
-      </ul>
-
-      <div class="label"><span>Size</span><a href="#size">Compare sizes</a></div>
-      <div class="sizes">
-        <div class="size on" aria-current="true"><b>24″ · $159</b><span>Porch and doorway · 23″ tall</span></div>
-        <a class="size link" href="#size"><b>30″ · Bigger</b><span>Yard and garden · 29.5″ tall</span></a>
-      </div>
-
-      <div class="addons">
-        <div class="label"><span>Add a first outfit <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></span></div>
-        <div class="addon-row" id="quickAddons"></div>
-        <p class="more"><a href="#dress">See all 10 outfits</a></p>
+      <div class="deliver" id="deliver" aria-live="polite">
+        <span id="dTitle"></span>
+        <span id="dLine"></span>
       </div>
 
       <div class="qtyrow">
@@ -433,22 +423,24 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
         </div>
         <button class="cta" id="addBtn" type="button">Add to cart · $159.00</button>
       </div>
+      <p class="micro"><span>30-day returns</span><span>BBB accredited</span><span>Text us: 407.205.8717</span></p>
 
-      <div class="deliver" id="deliver" aria-live="polite">
-        <span id="dTitle"></span>
-        <span id="dLine"></span>
-        <small>Estimate based on 1–2 business days to ship plus 2–3 days in transit. It is not a guarantee.</small>
+      <p class="sizeline"><b>Size:</b> 24″ (23″ tall, porch and doorway) · <a href="#size">Need bigger? See the 30″</a></p>
+
+      <div class="addons">
+        <div class="label"><span>Add a first outfit <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></span><a href="#dress">All 10 outfits</a></div>
+        <div class="addon-row" id="quickAddons"></div>
       </div>
 
-      <ul class="assure">
-        <li><b>30-day returns</b><span>Unused, in original packaging. <a href="#shipping">Details</a></span></li>
-        <li><b>Real people</b><span>Text 407.205.8717 and we'll answer.</span></li>
-        <li><b>BBB accredited</b><span>Merry Sparkles is an accredited business.</span></li>
+      <ul class="facts">
+        <li>Galvanized steel with a powder-coated finish. Rain, snow and wind are fine.</li>
+        <li>Plug it in and it glows. No blower running all night.</li>
+        <li>Magnetic outfits swap in seconds. Stores flat, under 1″ deep.</li>
       </ul>
 
       <blockquote class="quote" style="margin-left:0;margin-right:0">
-        “The quality is far above anything else we have.”
-        <cite>Lindsey, verified review</cite>
+        “It looks great during the daytime too, which isn't always the case with outdoor holiday decor.”
+        <cite>Mike M, 5 stars · <a href="#reviews">Read all 7 reviews</a></cite>
       </blockquote>
     </div>
   </div>
@@ -734,7 +726,7 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
     f.innerHTML='<img src="'+p.s+'" alt="'+p.a+'"'+(p.contain?' class="contain"':'')+(i?' loading="lazy"':'')+' width="1000" height="1250">';
     stage.appendChild(f);
     var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show photo '+(i+1));
-    b.innerHTML='<img src="'+p.s+'" alt="" loading="lazy">';
+    b.innerHTML='<img src="'+p.s+'" alt="">';
     b.onclick=function(){go(i)};thumbs.appendChild(b);
   });
   function go(i){
