@@ -464,6 +464,20 @@ footer.site small{border-top:1px solid #4a3a5e;padding-top:18px}
 footer.site .fq{line-height:1.4}
 .sizecard img,.story img,.strip-photos img{height:auto}
 .sizecard img{aspect-ratio:16/10}
+
+/* ---- v5: size section fits one desktop screen ---- */
+#size{padding:clamp(28px,4vw,48px) 0}
+#size .sec-head{margin-bottom:18px}
+#size .sec-head h2{font-size:clamp(28px,3vw,38px)}
+#size .sec-head p{margin-top:8px;font-size:16px}
+.sizecards{gap:20px}
+.sizecard{padding:12px 12px 16px}
+.sizecard img{height:clamp(190px,27vh,270px)!important;aspect-ratio:auto!important;width:100%;object-fit:cover;object-position:center 65%}
+.sizecard h3{margin-top:10px;font-size:21px}
+.best{margin:8px 0 12px;gap:3px;font-size:14.5px}
+.sizecard .cta{padding:12px 14px;font-size:15.5px}
+#size .cap{margin-top:12px!important}
+@media (max-width:640px){.sizecards{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
