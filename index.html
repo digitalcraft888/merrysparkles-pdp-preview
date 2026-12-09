@@ -502,6 +502,20 @@ footer.site .fq{line-height:1.4}
 .vs tr.bottom td{font-style:italic}
 .vs-cta{margin-top:30px;display:flex;justify-content:center}
 .vs-cta .cta{flex:none;padding:16px 28px}
+
+/* ---- v7: size picker + smaller title ---- */
+.buy h1{font-size:clamp(28px,3vw,42px)}
+@media (max-width:900px){.buy h1{font-size:30px}}
+.sizepick{margin:14px 0 4px}
+.szrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sz{display:grid;grid-template-columns:1fr auto;grid-template-areas:"b i" "s s";gap:2px 8px;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:10px 12px;color:var(--ink)}
+.sz b{grid-area:b;font-family:var(--font-display);font-weight:400;font-size:22px;line-height:1.1}
+.sz i{grid-area:i;font-style:normal;font-weight:700;font-size:16px;align-self:center}
+.sz span{grid-area:s;font-size:12.5px;color:var(--ink-soft);line-height:1.3}
+.sz[aria-pressed="true"]{border-color:var(--purple);background:var(--pink-soft);box-shadow:3px 3px 0 var(--purple)}
+.sz[aria-pressed="false"]:hover{background:var(--paper-2)}
+@media (max-width:420px){.sz span{font-size:12px}}
+.sizecard .cta.ghost{font-family:inherit}
 </style>
 </head>
 <body>
@@ -542,7 +556,7 @@ footer.site .fq{line-height:1.4}
 
     <!-- BUY BOX -->
     <div class="buy" id="buybox">
-      <p class="tags"><span>Outdoor Christmas decor</span><span class="hot">24″ size</span></p>
+      <p class="tags"><span>Outdoor Christmas decor</span><span class="hot" id="tagSize">24″ size</span></p>
       <h1>Magnetic Gingerbread Yard Decoration</h1>
       <div class="rating">
         <span class="stars" aria-hidden="true">★★★★★</span>
@@ -552,8 +566,16 @@ footer.site .fq{line-height:1.4}
 
       <div class="price">
         <span class="now" id="priceNow">$159.00</span>
-        <span class="was">$235.00</span>
-        <span class="save">Save $76</span>
+        <span class="was" id="wasP">$235.00</span>
+        <span class="save" id="saveP">Save $76</span>
+      </div>
+
+      <div class="sizepick" role="group" aria-label="Choose your size">
+        <div class="label"><span>Size</span><a href="#size">Compare sizes</a></div>
+        <div class="szrow">
+          <button type="button" class="sz" data-size="24" aria-pressed="true"><b>24″</b><span>Ideal for porches and doorways</span><i>$159</i></button>
+          <button type="button" class="sz" data-size="30" aria-pressed="false"><b>30″</b><span>Perfect for yards and gardens</span><i>$199</i></button>
+        </div>
       </div>
 
       <div class="deliver" id="deliver" aria-live="polite">
@@ -570,8 +592,6 @@ footer.site .fq{line-height:1.4}
         <button class="cta" id="addBtn" type="button">Add to cart · $159.00</button>
       </div>
       <div class="tgrid"><div><b>Ships in 1–2 days</b><span>Then 2–3 days in transit</span></div><div><b>30-day returns</b><span>Unused, original box</span></div><div><b>BBB accredited</b><span>Text us: 407.205.8717</span></div></div>
-
-      <p class="sizeline"><b>Size:</b> 24″ (23″ tall, porch and doorway) · <a href="#size">Need bigger? See the 30″</a></p>
 
       <div class="addons">
         <div class="label"><span>Complete the look <span style="font-weight:400;color:var(--ink-soft)">(optional, tick to add)</span></span><a href="#dress">All 10 outfits</a></div>
@@ -663,7 +683,7 @@ footer.site .fq{line-height:1.4}
         </tbody>
       </table>
     </div>
-    <p class="vs-cta"><button class="cta" type="button" data-add>Add the 24″ gingerbread · $159</button></p>
+    <p class="vs-cta"><button class="cta" type="button" data-add id="vsBtn">Add the 24″ gingerbread · $159</button></p>
   </div>
 </section>
 
@@ -675,19 +695,19 @@ footer.site .fq{line-height:1.4}
       <p>Rule of thumb: if it lives on the porch, take the 24″. If it needs to wave at the street, take the 30″. Many families get both.</p>
     </div>
     <div class="sizecards">
-      <article class="sizecard sel">
+      <article class="sizecard sel" id="card24">
         <img src="assets/snow-cottage.jpg" alt="24 inch gingerbread in a mermaid tail on a snowy path beside a cottage doorway" width="700" height="980" loading="lazy">
-        <h3>24″ <span class="tag">This page</span></h3>
+        <h3>24″ </h3>
         <p class="dim">23″ tall · 15.3″ wide · 7.3 lb</p>
         <ul class="best"><li>Porches, doorways and patios</li><li>Tight corners and entryways</li><li>Light enough to carry in and out</li></ul>
-        <button class="cta" type="button" data-add>Add the 24″ · $159</button>
+        <button class="cta" type="button" data-pick="24">Choose the 24″ · $159</button>
       </article>
-      <article class="sizecard">
+      <article class="sizecard" id="card30">
         <img src="assets/cottage-night.jpg" alt="30 inch gingerbread pair at the steps of a brick cottage with a lit roofline at night" width="700" height="980" loading="lazy">
         <h3>30″</h3>
         <p class="dim">29.5″ tall · 19″ wide · 10.1 lb</p>
         <ul class="best"><li>Gardens and bigger yards</li><li>Seen from the street</li><li>Matching 30″ outfits available</li></ul>
-        <a class="cta ghost" href="https://merrysparkles.com/collections/outdoor-gingerbread-decorations">See the 30″</a>
+        <button class="cta ghost" type="button" data-pick="30">Choose the 30″ · $199</button>
       </article>
     </div>
     <p class="cap" style="margin-top:18px">Accessories are sized to match: use 24″ outfits on the 24″ gingerbread and 30″ outfits on the 30″.</p>
@@ -839,7 +859,7 @@ footer.site .fq{line-height:1.4}
 
 <script>
 (function(){
-  var BASE = 159, CART = 0;
+  var BASE = 159, CART = 0, SIZE = 24, BASEP = {24:159,30:199};
   var PHOTOS = [
     {s:'assets/hero-24-porch.jpg', a:'24 inch lit gingerbread yard decoration glowing on a front walkway at dusk', c:'Lit up at dusk. The outline glows warm white.'},
     {s:'assets/snow-cottage.jpg', a:'Gingerbread in a mermaid tail and Santa hat on a snowy path in front of a cottage', c:'On a snowy path, wearing the mermaid tail.'},
@@ -905,16 +925,16 @@ footer.site .fq{line-height:1.4}
   /* accessories */
   function buildQuick(){
     var h='';QUICK.forEach(function(id){var a=find(id);
-      h+='<button type="button" class="arow" data-acc="'+id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><img src="'+a.i+'" alt=""><span class="nm">'+a.n+' accessory<small>Magnetic, 24″</small></span><span class="pr">+$'+a.p+'</span></button>'});
+      h+='<button type="button" class="arow" data-acc="'+id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><img src="'+a.i+'" alt=""><span class="nm">'+a.n+' accessory<small>Magnetic, '+SIZE+'″</small></span><span class="pr">+$'+a.p+'</span></button>'});
     $('quickAddons').innerHTML=h;
   }
   function buildGrid(){
     var h='';ACC.forEach(function(a){
-      h+='<div class="acc" data-card="'+a.id+'"><img src="'+a.i+'" alt="'+a.n+' accessory for the 24 inch gingerbread" loading="lazy"><b>'+a.n+'</b><span>$'+a.p+'.00</span><button type="button" data-acc="'+a.id+'" aria-pressed="false">Add to my look</button></div>'});
+      h+='<div class="acc" data-card="'+a.id+'"><img src="'+a.i+'" alt="'+a.n+' accessory for the gingerbread" loading="lazy"><b>'+a.n+'</b><span>$'+a.p+'.00</span><button type="button" data-acc="'+a.id+'" aria-pressed="false">Add to my look</button></div>'});
     $('accGrid').innerHTML=h;
     var l='';LOOKS.forEach(function(k,n){
       var sum=BASE;k.a.forEach(function(x){sum+=find(x).p});
-      l+='<div class="look"><img src="'+k.i+'" alt="'+k.n+': '+k.d+'" loading="lazy"><div><h3>'+k.n+'</h3><p>'+k.d+'</p><span class="t">24″ gingerbread + 3 outfits · '+money(sum)+'</span><br><button type="button" data-look="'+n+'">Use this look</button></div></div>'});
+      l+='<div class="look"><img src="'+k.i+'" alt="'+k.n+': '+k.d+'" loading="lazy"><div><h3>'+k.n+'</h3><p>'+k.d+'</p><span class="t">'+SIZE+'″ gingerbread + 3 outfits · '+money(sum)+'</span><br><button type="button" data-look="'+n+'">Use this look</button></div></div>'});
     $('looks').innerHTML=l;
   }
   buildQuick();buildGrid();
@@ -925,10 +945,11 @@ footer.site .fq{line-height:1.4}
     $('addBtn').textContent='Add to cart · '+money(t);$('subTot').textContent=money(t);
     $('mPrice').textContent=money(t);
     var n=0;for(var k in sel)if(sel[k])n++;
-    $('mSmall').textContent=n?('24″ + '+n+' outfit'+(n>1?'s':'')):'24″ gingerbread';
+    $('mSmall').textContent=n?(SIZE+'″ + '+n+' outfit'+(n>1?'s':'')):(SIZE+'″ gingerbread');
+    $('vsBtn').textContent='Add the '+SIZE+'″ gingerbread · '+money(t);
     document.querySelectorAll('[data-acc]').forEach(function(b){b.setAttribute('aria-pressed',sel[b.dataset.acc]?'true':'false');
       if(b.closest('.acc')){b.textContent=sel[b.dataset.acc]?'Added':'Add to my look';b.closest('.acc').classList.toggle('on',!!sel[b.dataset.acc])}});
-    $('trayText').textContent=n?('Your look: 24″ gingerbread + '+n+' outfit'+(n>1?'s':'')+' · '+money(perUnit())):'Pick outfits above to build your look. Base gingerbread is '+money(BASE)+'.';
+    $('trayText').textContent=n?('Your look: '+SIZE+'″ gingerbread + '+n+' outfit'+(n>1?'s':'')+' · '+money(perUnit())):'Pick outfits above to build your look. Base gingerbread is '+money(BASE)+'.';
     $('trayBtn').textContent='Add to cart · '+money(t);
   }
   document.addEventListener('click',function(e){
@@ -940,6 +961,16 @@ footer.site .fq{line-height:1.4}
   $('qm').onclick=function(){qty=Math.max(1,qty-1);$('qv').textContent=qty;render()};
   $('qp').onclick=function(){qty=Math.min(10,qty+1);$('qv').textContent=qty;render()};
 
+  function setSize(s){
+    SIZE=s;BASE=BASEP[s];
+    document.querySelectorAll('.sz').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.size===s))});
+    $('tagSize').textContent=s+'″ size';
+    var show=s===24;$('wasP').style.display=show?'':'none';$('saveP').style.display=show?'':'none';
+    $('card24').classList.toggle('sel',s===24);$('card30').classList.toggle('sel',s===30);
+    buildQuick();buildGrid();render();
+  }
+  document.querySelectorAll('.sz').forEach(function(b){b.onclick=function(){setSize(+b.dataset.size)}});
+  document.querySelectorAll('[data-pick]').forEach(function(b){b.onclick=function(){setSize(+b.dataset.pick);document.getElementById('buybox').scrollIntoView({behavior:'smooth',block:'start'})}});
   var tt;
   function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2600)}
   function add(){CART+=qty;$('cartCount').textContent=CART;toast('Prototype: added to cart, '+money(total())+'. Hook this to the Shopify cart form.')}
