@@ -478,6 +478,30 @@ footer.site .fq{line-height:1.4}
 .sizecard .cta{padding:12px 14px;font-size:15.5px}
 #size .cap{margin-top:12px!important}
 @media (max-width:640px){.sizecards{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- v6: eye-catching comparison ---- */
+#compare .sec-head h2{font-size:clamp(30px,4.2vw,52px)}
+.vs{overflow-x:auto;padding:34px 6px 14px}
+.vs table{border-collapse:separate;border-spacing:0;min-width:760px;width:100%;font-size:15.5px}
+.vs th,.vs td{border:0;border-bottom:1px solid rgba(46,26,63,.14);padding:15px 18px;background:transparent}
+.vs thead th{background:transparent;border-bottom:2px solid var(--ink);color:var(--ink);font-family:var(--font-display);font-weight:400;font-size:18px;vertical-align:bottom;padding-bottom:14px}
+.vs th[scope=row]{font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);width:14%}
+.vs td{color:var(--ink-soft)}
+.vs td.no{color:#7a3b3b}
+.vs td.no::before{content:"✕ ";color:#B3322E;font-weight:700}
+.vs td.us{position:relative;background:#fff;color:var(--ink);font-weight:700;font-size:16.5px;border-left:3px solid var(--purple);border-right:3px solid var(--purple);box-shadow:0 0 0 0 transparent}
+.vs td.us::before{content:"✓ ";color:var(--green);font-weight:800}
+.vs thead th.us{background:var(--purple);color:#fff;border:3px solid var(--purple);border-bottom:0;border-radius:6px 6px 0 0;padding:18px 18px 14px;position:relative;display:table-cell}
+.vs thead th.us img{width:64px;height:64px;object-fit:cover;object-position:center 55%;border-radius:50%;border:3px solid var(--pink);float:left;margin-right:12px}
+.vs thead th.us .nm{display:block;font-size:20px;line-height:1.1;padding-top:8px}
+.vs thead th.us small{display:block;font-family:var(--font-body);font-size:12.5px;color:#E4DEFA;margin-top:4px}
+.vs .pick{position:absolute;top:-17px;left:16px;background:var(--pink);color:var(--ink);border:2px solid var(--ink);border-radius:3px;font-family:var(--font-body);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;transform:rotate(-3deg)}
+.vs tr.bottom th,.vs tr.bottom td{border-bottom:0;padding-top:20px;padding-bottom:20px;font-size:15px}
+.vs tr.bottom td.us{background:var(--pink);border-bottom:3px solid var(--purple);border-radius:0 0 6px 6px;font-family:var(--font-display);font-weight:400;font-size:19px;line-height:1.2;box-shadow:6px 6px 0 var(--ink)}
+.vs tr.bottom td.us::before{content:""}
+.vs tr.bottom td{font-style:italic}
+.vs-cta{margin-top:30px;display:flex;justify-content:center}
+.vs-cta .cta{flex:none;padding:16px 28px}
 </style>
 </head>
 <body>
@@ -616,22 +640,30 @@ footer.site .fq{line-height:1.4}
 <section class="alt" id="compare">
   <div class="wrap">
     <div class="sec-head">
-      <h2>How it compares with what is already in your garage</h2>
-      <p>Inflatables sag by day and need a blower all night. Plastic and plywood fade or warp. Here is the plain comparison.</p>
+      <h2>Why not just buy an inflatable?</h2>
+      <p>Inflatables sag by day and need a blower all night. Plastic fades and plywood warps. Here is the plain comparison.</p>
     </div>
-    <div class="tablewrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
+    <div class="vs" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
       <table>
-        <thead><tr><th></th><th class="us">Merry Sparkles</th><th>Inflatable</th><th>Molded plastic</th><th>Painted plywood</th></tr></thead>
+        <thead>
+          <tr>
+            <th></th>
+            <th class="us"><span class="pick">Our pick</span><img src="assets/hero-24-porch.jpg" alt="" width="64" height="64"><span class="nm">Merry Sparkles<small>Steel gingerbread</small></span></th>
+            <th>Inflatable</th><th>Molded plastic</th><th>Painted plywood</th>
+          </tr>
+        </thead>
         <tbody>
           <tr><th scope="row">Material</th><td class="us">Galvanized steel, powder-coated</td><td>Nylon fabric</td><td>Molded plastic</td><td>Painted wood</td></tr>
-          <tr><th scope="row">Setup</th><td class="us">Set it out, plug it in</td><td>Inflate and tether</td><td>Assemble and stake</td><td>Stake or prop</td></tr>
-          <tr><th scope="row">Power</th><td class="us">12W LED, no blower</td><td>Blower runs nonstop</td><td>Varies</td><td>Usually none</td></tr>
-          <tr><th scope="row">Outfits</th><td class="us">Magnetic, swap in seconds</td><td>None</td><td>None</td><td>None</td></tr>
-          <tr><th scope="row">Storage</th><td class="us">Flat, under 1″ deep</td><td>Fold and bag</td><td>Bulky</td><td>Flat, can warp</td></tr>
-          <tr><th scope="row">By day</th><td class="us">Looks good with the lights off</td><td>Deflated</td><td>Can fade</td><td>Can peel</td></tr>
+          <tr><th scope="row">Setup</th><td class="us">Set it out, plug it in</td><td class="no">Inflate and tether</td><td class="no">Assemble and stake</td><td class="no">Stake or prop</td></tr>
+          <tr><th scope="row">Power</th><td class="us">12W LED, no blower</td><td class="no">Blower runs nonstop</td><td>Varies</td><td class="no">Usually none</td></tr>
+          <tr><th scope="row">Outfits</th><td class="us">Magnetic, swap in seconds</td><td class="no">None</td><td class="no">None</td><td class="no">None</td></tr>
+          <tr><th scope="row">Storage</th><td class="us">Flat, under 1″ deep</td><td>Fold and bag</td><td class="no">Bulky</td><td class="no">Flat, can warp</td></tr>
+          <tr><th scope="row">By day</th><td class="us">Looks good with the lights off</td><td class="no">Deflated</td><td class="no">Can fade</td><td class="no">Can peel</td></tr>
+          <tr class="bottom"><th scope="row">Bottom line</th><td class="us">Put it out once. Use it for years.</td><td>Re-inflate it every night</td><td>Fades and takes up room</td><td>Warps and peels</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="vs-cta"><button class="cta" type="button" data-add>Add the 24″ gingerbread · $159</button></p>
   </div>
 </section>
 
