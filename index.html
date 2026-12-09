@@ -690,6 +690,8 @@ footer.site .fq{line-height:1.4}
 @keyframes nudge{50%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.swipe span{animation:none}}
 .dtrack li{align-content:start}
+
+/* v21: sticky bar via scroll check */
 </style>
 </head>
 <body>
@@ -1236,9 +1238,8 @@ footer.site .fq{line-height:1.4}
 
   /* sticky mobile bar */
   var mb=$('mbar'), anchor=$('addBtn');
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(en){mb.classList.toggle('show',!en[0].isIntersecting && en[0].boundingClientRect.top<0)},{threshold:0}).observe(anchor);
-  }
+  function chkBar(){mb.classList.toggle('show',anchor.getBoundingClientRect().bottom<0)}
+  window.addEventListener('scroll',chkBar,{passive:true});window.addEventListener('resize',chkBar);chkBar();
   var nf=$('newsForm');if(nf)nf.addEventListener('submit',function(e){e.preventDefault();var v=$('newsEmail').value;if(v.indexOf('@')<1){toast('Please enter a valid email address.');return}$('newsEmail').value='';toast('Prototype: you are on the list. Connect this form to your email tool.')});
   render();
 })();
