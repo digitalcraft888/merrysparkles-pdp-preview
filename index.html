@@ -631,6 +631,22 @@ footer.site .fq{line-height:1.4}
 .price .was{font-variant-numeric:lining-nums;line-height:1;font-size:19px}
 .price .save{line-height:1;padding:7px 10px;display:inline-flex;align-items:center}
 .sz i{font-variant-numeric:lining-nums}
+
+/* ---- v14: delivery = information, not a control ---- */
+.deliver{border:0!important;background:var(--paper-2)!important;border-radius:0 4px 4px 0!important;border-left:4px solid var(--green)!important;padding:12px 14px!important;margin:12px 0 14px!important;display:block!important;box-shadow:none}
+.deliver .dhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.deliver .dlabel{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+.deliver .dstat{font-size:13px}
+.deliver .ok{color:var(--green);font-weight:700}.deliver .ok::before{content:"● ";font-size:10px}
+.deliver .warn{color:var(--ginger);font-weight:700}.deliver .warn::before{content:"● ";font-size:10px}
+.deliver .dwhen{font-family:var(--font-display);font-size:22px;line-height:1.2;margin:4px 0 10px;font-variant-numeric:lining-nums}
+.dtrack{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+.dtrack::before{content:"";position:absolute;left:5px;right:5px;top:5px;height:2px;background:repeating-linear-gradient(90deg,var(--ink-soft) 0 4px,transparent 4px 8px);opacity:.45}
+.dtrack li{position:relative;padding-top:18px;display:grid;gap:1px}
+.dtrack li::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--paper-2);border:2px solid var(--ink-soft)}
+.dtrack li:last-child::before{background:var(--green);border-color:var(--green)}
+.dtrack b{font-size:12.5px;font-weight:700;line-height:1.2}
+.dtrack span{font-size:11.5px;color:var(--ink-soft)}
 </style>
 </head>
 <body>
@@ -693,9 +709,10 @@ footer.site .fq{line-height:1.4}
         </div>
       </div>
 
-      <div class="deliver" id="deliver" aria-live="polite">
-        <span id="dTitle"></span>
-        <span id="dLine"></span>
+      <div class="deliver" id="deliver" aria-live="polite" role="status">
+        <div class="dhead"><span class="dlabel">Estimated delivery</span><span class="dstat" id="dLine"></span></div>
+        <div class="dwhen" id="dTitle"></div>
+        <ol class="dtrack" id="dTrack"></ol>
       </div>
 
       <div class="qtyrow">
@@ -1152,13 +1169,14 @@ footer.site .fq{line-height:1.4}
   function addBiz(d,n){var x=new Date(d);while(n>0){x.setDate(x.getDate()+1);var w=x.getDay();if(w!==0&&w!==6)n--}return x}
   function fmt(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
   (function(){
-    var now=new Date(), a=addBiz(now,3), b=addBiz(now,5);
+    var now=new Date(), s1=addBiz(now,1), s2=addBiz(now,2), a=addBiz(now,3), b=addBiz(now,5);
     var xmas=new Date(now.getFullYear(),11,25);
-    $('dTitle').innerHTML='<strong>Order today, arrives about '+fmt(a)+' to '+fmt(b)+'</strong>';
+    $('dTitle').innerHTML=fmt(a)+' to '+fmt(b);
+    $('dTrack').innerHTML='<li><b>Today</b><span>Order placed</span></li><li><b>'+fmt(s1)+' to '+fmt(s2)+'</b><span>Ships</span></li><li><b>'+fmt(a)+' to '+fmt(b)+'</b><span>Arrives</span></li>';
     var line;
-    if(now>xmas){line='Christmas has passed. Order now and it will be ready for next year.';}
-    else if(b<xmas){line='<span class="ok">On track to arrive before Christmas.</span>'}
-    else{line='<span class="warn">Close to Christmas.</span> Delivery by the 25th is not guaranteed. Text us at 407.205.8717 and we will tell you where things stand.'}
+    if(now>xmas){line='<span class="warn">Christmas has passed</span>'}
+    else if(b<xmas){line='<span class="ok">On track for Christmas</span>'}
+    else{line='<span class="warn">Cutting close to Christmas</span>'}
     $('dLine').innerHTML=line;
   })();
 
