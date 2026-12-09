@@ -692,11 +692,23 @@ footer.site .fq{line-height:1.4}
 .dtrack li{align-content:start}
 
 /* v21: sticky bar via scroll check */
+
+/* ---- v22: icons ---- */
+.ico{width:20px;height:20px;flex:none}
+.strip .ico{width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.cartlink{display:inline-flex;align-items:center;gap:7px;font-weight:700}
+.cartlink .ico{width:24px;height:24px}
+.cartlink #cartCount{background:var(--purple);color:#fff;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12.5px;padding:0 6px}
+.tgrid>div{display:flex;align-items:center;gap:10px}
+.tgrid>div p{margin:0;display:grid}
+.tgrid .ico{width:26px;height:26px;color:var(--purple)}
+.policy .k{display:grid;place-items:center;width:34px;height:30px;padding:0;top:-17px}
+.policy .k .ico{width:18px;height:18px;color:var(--ink)}
 </style>
 </head>
 <body>
 
-<div class="strip">Ships in 1–2 business days. Questions? Text us at <a href="sms:+14072058717">407.205.8717</a>.</div>
+<div class="strip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg> Ships in 1–2 business days. Questions? Text us at <a href="sms:+14072058717">407.205.8717</a>.</div>
 
 <header class="site">
   <div class="wrap site-row">
@@ -709,7 +721,7 @@ footer.site .fq{line-height:1.4}
       <a href="https://merrysparkles.com/collections/chief-christmas-officer">Joy Notes</a>
       <a href="https://merrysparkles.com/collections/all">Shop All</a>
     </nav>
-    <a class="cartlink" href="https://merrysparkles.com/cart">Cart (<span id="cartCount">0</span>)</a>
+    <a class="cartlink" href="https://merrysparkles.com/cart"aria-label="Cart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg><span id="cartCount">0</span></a>
   </div>
 </header>
 
@@ -768,7 +780,7 @@ footer.site .fq{line-height:1.4}
         </div>
         <button class="cta" id="addBtn" type="button">Add to cart · $159.00</button>
       </div>
-      <div class="tgrid"><div><b>Ships in 1–2 days</b><span>Then 2–3 days in transit</span></div><div><b>30-day returns</b><span>Unused, original box</span></div><div><b>BBB accredited</b><span>Text us: 407.205.8717</span></div></div>
+      <div class="tgrid"><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><p><b>Ships in 1–2 days</b><span>Then 2–3 days in transit</span></p></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a5 5 0 0 1 0 10H8"/><path d="M8 4 4 8l4 4"/></svg><p><b>30-day returns</b><span>Unused, original box</span></p></div><div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.9 7.5 9.5 4.5-1.600 7.500-5.100 7.500-9.500V6z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg><p><b>BBB accredited</b><span>Text us: 407.205.8717</span></p></div></div>
 
       <div class="addons">
         <div class="label"><span>Complete the look <span style="font-weight:400;color:var(--ink-soft)">(optional, tick to add)</span></span><a href="#dress">All 10 outfits</a></div>
@@ -1024,9 +1036,9 @@ footer.site .fq{line-height:1.4}
   <div class="wrap">
     <div class="sec-head"><h2>Shipping, returns and who to ask</h2></div>
     <div class="policy">
-      <div><span class="k">1</span><h3>Shipping</h3><p>In-stock orders typically ship within 1–2 business days. Delivery takes another 2–3 business days. Your estimated delivery window is confirmed at checkout.</p></div>
-      <div><span class="k">2</span><h3>Returns</h3><p>30 days from delivery, if unused and in the original packaging. Email hello@merrysparkles.com and we will start it for you.</p></div>
-      <div><span class="k">3</span><h3>Packaging</h3><p>Customers have written that their order arrived perfectly packaged. If anything arrives damaged, text us a photo.</p></div>
+      <div><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><h3>Shipping</h3><p>In-stock orders typically ship within 1–2 business days. Delivery takes another 2–3 business days. Your estimated delivery window is confirmed at checkout.</p></div>
+      <div><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11a5 5 0 0 1 0 10H8"/><path d="M8 4 4 8l4 4"/></svg></span><h3>Returns</h3><p>30 days from delivery, if unused and in the original packaging. Email hello@merrysparkles.com and we will start it for you.</p></div>
+      <div><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 7.500 12 3l8.500 4.500v9L12 21l-8.500-4.500z"/><path d="M3.500 7.500 12 12l8.500-4.500M12 12v9"/></svg></span><h3>Packaging</h3><p>Customers have written that their order arrived perfectly packaged. If anything arrives damaged, text us a photo.</p></div>
     </div>
     <div class="contact">
       <div><b>Not sure about size or timing?</b><span>Text a question and we will answer it.</span></div>
