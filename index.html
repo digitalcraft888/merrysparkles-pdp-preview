@@ -420,6 +420,48 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
 .strip-photos img{aspect-ratio:1/1;max-height:240px}
 .look{grid-template-columns:96px 1fr}
 .how video{max-height:360px}
+
+/* ---- v4: reviews, size, table, policy, footer ---- */
+.reviews{display:block;columns:2;column-gap:18px}
+@media (max-width:700px){.reviews{columns:1}}
+.rev{break-inside:avoid;margin-bottom:18px;display:flex;flex-direction:column;padding:18px 20px}
+.rev footer{margin-top:auto;padding-top:14px}
+.rev.wide{column-span:all;background:var(--purple);border-color:var(--ink);color:#fff;padding:26px 28px}
+.rev.wide p{font-size:18px;line-height:1.5}
+.rev.wide .stars{color:var(--pink)}
+.rev.wide footer,.rev.wide footer b{color:#fff}
+.rev-grid{grid-template-columns:230px minmax(0,1fr)}
+.score .big{color:var(--purple-deep)}
+.sizecards{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.sizecard{display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:4px;padding:14px 14px 18px}
+.sizecard img{aspect-ratio:16/10;max-height:none;width:100%}
+.sizecard.sel img{outline:0}
+.sizecard.sel{border-color:var(--purple);box-shadow:5px 5px 0 var(--purple)}
+.sizecard h3{margin-top:14px}
+.best{list-style:none;margin:12px 0 18px;padding:0;display:grid;gap:6px;font-size:15px}
+.best li::before{content:"✓ ";color:var(--green);font-weight:700}
+.sizecard .cta{margin-top:auto;text-align:center;text-decoration:none;font-size:16px;padding:14px 16px;flex:none;display:block}
+.cta.ghost{background:#fff;color:var(--purple-deep)}
+.cta.ghost:hover{background:var(--pink-soft)}
+.tablewrap{background:#fff}
+thead th{background:#fff;border-bottom:2px solid var(--ink)}
+thead .us{background:var(--purple);color:#fff;font-size:17px}
+td{color:var(--ink-soft)}
+td.us{color:var(--ink);font-weight:600;background:var(--pink-soft)}
+td.us::before{content:"✓ ";color:var(--green);font-weight:700}
+th[scope=row]{color:var(--ink)}
+.policy>div{background:#fff;border:2px solid var(--ink);padding:22px;position:relative}
+.policy .k{position:absolute;top:-14px;left:18px;background:var(--pink);border:2px solid var(--ink);border-radius:3px;font-weight:700;font-size:13px;padding:1px 9px}
+.contact{background:var(--ink);color:#fff;border-radius:4px}
+.contact b{color:#fff}.contact span{color:#D9CFE6}
+.contact .num{background:var(--pink);color:var(--ink);padding:12px 22px;border-radius:4px;text-decoration:none;box-shadow:3px 3px 0 #fff}
+.specs-img{aspect-ratio:910/1167;max-width:260px;margin-left:0}
+footer.site{padding:48px 0 40px}
+@media (max-width:900px){footer.site{padding-bottom:96px}}
+footer.site .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
+@media (max-width:760px){footer.site .cols{grid-template-columns:1fr 1fr}}
+footer.site small{border-top:1px solid #4a3a5e;padding-top:18px}
+footer.site .fq{line-height:1.4}
 </style>
 </head>
 <body>
@@ -582,20 +624,22 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
   <div class="wrap">
     <div class="sec-head">
       <h2>Which size fits your space?</h2>
-      <p>The 24″ suits porches, doorways and tight corners. The 30″ is for yards and gardens where it needs to be seen from the street.</p>
+      <p>Rule of thumb: if it lives on the porch, take the 24″. If it needs to wave at the street, take the 30″. Many families get both.</p>
     </div>
     <div class="sizecards">
       <article class="sizecard sel">
         <img src="assets/snow-cottage.jpg" alt="24 inch gingerbread in a mermaid tail on a snowy path beside a cottage doorway" width="700" height="980" loading="lazy">
         <h3>24″ <span class="tag">This page</span></h3>
         <p class="dim">23″ tall · 15.3″ wide · 7.3 lb</p>
-        <p>Porches and entryways. Easy to carry in and out.</p>
+        <ul class="best"><li>Porches, doorways and patios</li><li>Tight corners and entryways</li><li>Light enough to carry in and out</li></ul>
+        <button class="cta" type="button" data-add>Add the 24″ · $159</button>
       </article>
       <article class="sizecard">
         <img src="assets/cottage-night.jpg" alt="30 inch gingerbread pair at the steps of a brick cottage with a lit roofline at night" width="700" height="980" loading="lazy">
         <h3>30″</h3>
         <p class="dim">29.5″ tall · 19″ wide · 10.1 lb</p>
-        <p>Yards and gardens. Bigger presence from the sidewalk. Accessories come in a matching 30″ size.</p>
+        <ul class="best"><li>Gardens and bigger yards</li><li>Seen from the street</li><li>Matching 30″ outfits available</li></ul>
+        <a class="cta ghost" href="https://merrysparkles.com/collections/outdoor-gingerbread-decorations">See the 30″</a>
       </article>
     </div>
     <p class="cap" style="margin-top:18px">Accessories are sized to match: use 24″ outfits on the 24″ gingerbread and 30″ outfits on the 30″.</p>
@@ -702,9 +746,9 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
   <div class="wrap">
     <div class="sec-head"><h2>Shipping, returns and who to ask</h2></div>
     <div class="policy">
-      <div><h3>Shipping</h3><p>In-stock orders typically ship within 1–2 business days. Delivery takes another 2–3 business days. Your estimated delivery window is confirmed at checkout.</p></div>
-      <div><h3>Returns</h3><p>30 days from delivery, if unused and in the original packaging. Email hello@merrysparkles.com and we will start it for you.</p></div>
-      <div><h3>Packaging</h3><p>Customers have written that their order arrived perfectly packaged. If anything arrives damaged, text us a photo.</p></div>
+      <div><span class="k">1</span><h3>Shipping</h3><p>In-stock orders typically ship within 1–2 business days. Delivery takes another 2–3 business days. Your estimated delivery window is confirmed at checkout.</p></div>
+      <div><span class="k">2</span><h3>Returns</h3><p>30 days from delivery, if unused and in the original packaging. Email hello@merrysparkles.com and we will start it for you.</p></div>
+      <div><span class="k">3</span><h3>Packaging</h3><p>Customers have written that their order arrived perfectly packaged. If anything arrives damaged, text us a photo.</p></div>
     </div>
     <div class="contact">
       <div><b>Not sure about size or timing?</b><span>Text a question and we will answer it.</span></div>
@@ -732,6 +776,7 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
         <img class="bbb" src="assets/bbb.png" alt="BBB Accredited Business" width="118" height="42">
       </div>
       <div><h4>Explore</h4><a href="https://merrysparkles.com/pages/about">About</a><a href="https://merrysparkles.com/pages/press-media">Press &amp; Media</a><a href="https://merrysparkles.com/pages/sparkle-hollow">Sparkle Hollow</a><a href="https://merrysparkles.com/collections/chief-christmas-officer">Chief Christmas Officer</a></div>
+      <div><h4>Questions?</h4><p class="fq">Text us at<br><a href="sms:+14072058717" style="font-size:20px;color:#fff;margin-top:4px">407.205.8717</a></p></div>
       <div><h4>Support</h4><a href="https://merrysparkles.com/pages/contact">Contact us</a><a href="https://merrysparkles.com/policies/refund-policy">Refund policy</a><a href="https://merrysparkles.com/policies/privacy-policy">Privacy policy</a><a href="https://merrysparkles.com/policies/terms-of-service">Terms of service</a></div>
     </div>
     <small>© 2026 Merry Sparkles. Design prototype for review.</small>
