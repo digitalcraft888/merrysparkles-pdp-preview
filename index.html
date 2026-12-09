@@ -356,6 +356,57 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
 
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:14.5px;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---- v2: bolder, hard-edged, photo-grid ---- */
+.strip{background:var(--ink);font-weight:500;letter-spacing:.01em}
+.strip a{color:var(--pink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tags span{border:2px solid var(--ink);padding:3px 9px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;background:#fff}
+.tags .hot{background:var(--pink);border-color:var(--ink)}
+.buy h1{font-size:clamp(32px,3.6vw,50px);line-height:1.04;color:var(--purple-deep);letter-spacing:-.015em}
+.price .now{font-size:42px;color:var(--ink)}
+.price .save{background:var(--pink);color:var(--ink);border:2px solid var(--ink);border-radius:3px;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.05em}
+.lede{font-size:17px;font-weight:500}
+.deliver{border:2px solid var(--ink);background:#fff;border-radius:4px}
+.cta{border-radius:4px;text-transform:none;letter-spacing:.01em;box-shadow:4px 4px 0 var(--ink);border:2px solid var(--ink);transition:transform .1s,box-shadow .1s}
+.cta:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.qty{border:2px solid var(--ink);border-radius:4px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:4px;margin:14px 0 16px;background:#fff}
+.tgrid div{padding:10px 12px;border-right:2px solid var(--ink);display:grid;gap:2px}
+.tgrid div:last-child{border-right:0}
+.tgrid b{font-size:13.5px;line-height:1.2}
+.tgrid span{font-size:12px;color:var(--ink-soft);line-height:1.3}
+@media (max-width:420px){.tgrid{grid-template-columns:1fr}.tgrid div{border-right:0;border-bottom:2px solid var(--ink)}.tgrid div:last-child{border-bottom:0}}
+.sizeline{border-color:var(--ink)}
+.addon-row{display:grid;grid-template-columns:1fr!important;gap:0;border:2px solid var(--ink);border-radius:4px;background:#fff}
+.arow{display:grid;grid-template-columns:22px 48px 1fr auto;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 12px;color:var(--ink);width:100%}
+.arow:last-child{border-bottom:0}
+.arow img{width:48px;height:48px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.arow .box{width:20px;height:20px;border:2px solid var(--ink);border-radius:3px;display:grid;place-items:center;background:#fff}
+.arow[aria-pressed="true"]{background:var(--pink-soft)}
+.arow[aria-pressed="true"] .box{background:var(--purple);border-color:var(--purple)}
+.arow[aria-pressed="true"] .box::after{content:"✓";color:#fff;font-size:13px;line-height:1}
+.arow .nm{font-weight:600;font-size:14.5px}
+.arow .nm small{display:block;font-weight:400;color:var(--ink-soft);font-size:12.5px}
+.arow .pr{font-weight:700;font-size:14.5px}
+.sub{display:flex;justify-content:space-between;font-size:14px;padding:10px 2px 0;color:var(--ink-soft)}
+.sub b{color:var(--ink);font-size:15px}
+.quote{border-left:4px solid var(--purple);background:#fff;padding:12px 16px;border-radius:0 4px 4px 0;font-weight:500}
+.facts li::before{background:var(--purple)}
+.stage figure img,.acc,.acc img,.rev,.look,.look img,.sizecard img,.story img,.strip-photos img,.how video,.tablewrap,.contact,.policy>div{border-radius:4px}
+.rev,.acc,.look,.tablewrap{border:2px solid var(--ink)}
+.sec-head h2,.final h2{font-size:clamp(30px,4vw,48px);color:var(--purple-deep);line-height:1.05}
+.final h2{color:#fff}
+.alt{background:var(--pink-soft)}
+.numbers b{color:var(--purple)}
+@media (min-width:901px){
+  .gallery{position:sticky;top:16px;align-self:start}
+  .buy{position:static}
+  .stage{aspect-ratio:auto;height:min(calc(100vh - 96px),780px);border-radius:4px}
+  .thumbs{max-height:min(calc(100vh - 96px),780px)}
+  .stage img{border-radius:0}
+}
+}
 </style>
 </head>
 <body>
@@ -396,7 +447,7 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
 
     <!-- BUY BOX -->
     <div class="buy" id="buybox">
-      <p class="eyebrow">Outdoor Christmas decor · 24″ size</p>
+      <p class="tags"><span>Outdoor Christmas decor</span><span class="hot">24″ size</span></p>
       <h1>Magnetic Gingerbread Yard Decoration</h1>
       <div class="rating">
         <span class="stars" aria-hidden="true">★★★★★</span>
@@ -423,13 +474,14 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
         </div>
         <button class="cta" id="addBtn" type="button">Add to cart · $159.00</button>
       </div>
-      <p class="micro"><span>30-day returns</span><span>BBB accredited</span><span>Text us: 407.205.8717</span></p>
+      <div class="tgrid"><div><b>Ships in 1–2 days</b><span>Then 2–3 days in transit</span></div><div><b>30-day returns</b><span>Unused, original box</span></div><div><b>BBB accredited</b><span>Text us: 407.205.8717</span></div></div>
 
       <p class="sizeline"><b>Size:</b> 24″ (23″ tall, porch and doorway) · <a href="#size">Need bigger? See the 30″</a></p>
 
       <div class="addons">
-        <div class="label"><span>Add a first outfit <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></span><a href="#dress">All 10 outfits</a></div>
+        <div class="label"><span>Complete the look <span style="font-weight:400;color:var(--ink-soft)">(optional, tick to add)</span></span><a href="#dress">All 10 outfits</a></div>
         <div class="addon-row" id="quickAddons"></div>
+        <div class="sub"><span>Total with outfits</span><b id="subTot">$159.00</b></div>
       </div>
 
       <ul class="facts">
@@ -747,7 +799,7 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
   /* accessories */
   function buildQuick(){
     var h='';QUICK.forEach(function(id){var a=find(id);
-      h+='<button type="button" class="addon" data-acc="'+id+'" aria-pressed="false"><img src="'+a.i+'" alt="" loading="lazy">'+a.n+'<small>+$'+a.p+'</small></button>'});
+      h+='<button type="button" class="arow" data-acc="'+id+'" aria-pressed="false"><span class="box" aria-hidden="true"></span><img src="'+a.i+'" alt=""><span class="nm">'+a.n+' accessory<small>Magnetic, 24″</small></span><span class="pr">+$'+a.p+'</span></button>'});
     $('quickAddons').innerHTML=h;
   }
   function buildGrid(){
@@ -764,7 +816,7 @@ footer.site small{display:block;margin-top:34px;color:#A99DBB}
   function render(){
     var t=total();
     $('priceNow').textContent=money(perUnit());
-    $('addBtn').textContent='Add to cart · '+money(t);
+    $('addBtn').textContent='Add to cart · '+money(t);$('subTot').textContent=money(t);
     $('mPrice').textContent=money(t);
     var n=0;for(var k in sel)if(sel[k])n++;
     $('mSmall').textContent=n?('24″ + '+n+' outfit'+(n>1?'s':'')):'24″ gingerbread';
