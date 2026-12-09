@@ -647,6 +647,18 @@ footer.site .fq{line-height:1.4}
 .dtrack li:last-child::before{background:var(--green);border-color:var(--green)}
 .dtrack b{font-size:12.5px;font-weight:700;line-height:1.2}
 .dtrack span{font-size:11.5px;color:var(--ink-soft)}
+
+/* ---- v15: buy-box testimonial ---- */
+.pull{margin:18px 0 0;background:var(--pink-soft);border:0;border-radius:6px;padding:18px 20px 16px;position:relative}
+.pull::before{content:"“";position:absolute;right:16px;top:-6px;font-family:var(--font-display);font-size:84px;line-height:1;color:var(--pink)}
+.pull-stars{color:var(--ginger);letter-spacing:3px;font-size:15px;margin-bottom:8px}
+.pull blockquote{margin:0;font-family:var(--font-display);font-size:19px;line-height:1.35;color:var(--ink);max-width:36ch}
+.pull figcaption{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pull .av{width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.pull .who{display:grid;line-height:1.2}
+.pull .who b{font-size:14px}
+.pull .who small{font-size:12.5px;color:var(--ink-soft)}
+.pull figcaption a{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--purple-deep);text-underline-offset:4px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -737,10 +749,15 @@ footer.site .fq{line-height:1.4}
         <li>Magnetic outfits swap in seconds. Stores flat, under 1″ deep.</li>
       </ul>
 
-      <blockquote class="quote" style="margin-left:0;margin-right:0">
-        “It looks great during the daytime too, which isn't always the case with outdoor holiday decor.”
-        <cite>Mike M, 5 stars · <a href="#reviews">Read all 7 reviews</a></cite>
-      </blockquote>
+      <figure class="pull">
+        <div class="pull-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>It looks great during the daytime too, which isn't always the case with outdoor holiday decor.</blockquote>
+        <figcaption>
+          <span class="av" aria-hidden="true">M</span>
+          <span class="who"><b>Mike M</b><small>Front-yard customer</small></span>
+          <a href="#reviews">Read all 7 reviews →</a>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </div>
