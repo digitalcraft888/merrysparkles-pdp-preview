@@ -516,6 +516,28 @@ footer.site .fq{line-height:1.4}
 .sz[aria-pressed="false"]:hover{background:var(--paper-2)}
 @media (max-width:420px){.sz span{font-size:12px}}
 .sizecard .cta.ghost{font-family:inherit}
+
+/* ---- v8: size cards redesign ---- */
+.sizecards{max-width:980px;gap:clamp(18px,3vw,36px)}
+.sizecard{padding:0;overflow:hidden;background:#fff;border:2px solid var(--ink);border-radius:6px;position:relative;transition:transform .15s,box-shadow .15s}
+.sizecard.sel{border-color:var(--purple);box-shadow:6px 6px 0 var(--purple)}
+.sizecard.sel::after{content:"Selected";position:absolute;top:12px;right:12px;background:var(--purple);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:3px;z-index:2}
+.sizecard .ph{position:relative}
+.sizecard .ph img{height:clamp(200px,28vh,280px)!important;border-radius:0;object-position:center 82%;display:block}
+#card30 .ph img{object-position:center 88%}
+.sizecard .badge{position:absolute;left:14px;bottom:-22px;background:var(--pink);color:var(--ink);border:2px solid var(--ink);border-radius:50%;width:64px;height:64px;display:grid;place-items:center;font-family:var(--font-display);font-size:24px;z-index:2}
+.sizecard .chip{position:absolute;right:14px;bottom:12px;background:#fff;border:2px solid var(--ink);border-radius:3px;font-weight:800;font-size:15px;padding:3px 10px}
+.sizecard .body{padding:30px 18px 18px;display:flex;flex-direction:column;flex:1}
+.sizecard .for{font-family:var(--font-display);font-size:20px;color:var(--purple-deep);margin:0 0 12px 76px;margin-top:-26px;min-height:26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);border-radius:4px;margin-bottom:14px}
+.stats div{padding:8px 10px;border-right:2px solid var(--ink);text-align:center}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--font-display);font-weight:400;font-size:21px;line-height:1.1}
+.stats span{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
+.sizecard .best{margin:0 0 16px}
+.sizecard .cta{margin-top:auto}
+.sizecard:hover:not(.sel){transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+@media (max-width:640px){.sizecard .for{margin-left:0;margin-top:-4px}.sizecard .badge{bottom:-18px}.sizecard .body{padding-top:26px}}
 </style>
 </head>
 <body>
@@ -696,18 +718,28 @@ footer.site .fq{line-height:1.4}
     </div>
     <div class="sizecards">
       <article class="sizecard sel" id="card24">
-        <img src="assets/snow-cottage.jpg" alt="24 inch gingerbread in a mermaid tail on a snowy path beside a cottage doorway" width="700" height="980" loading="lazy">
-        <h3>24″ </h3>
-        <p class="dim">23″ tall · 15.3″ wide · 7.3 lb</p>
-        <ul class="best"><li>Porches, doorways and patios</li><li>Tight corners and entryways</li><li>Light enough to carry in and out</li></ul>
-        <button class="cta" type="button" data-pick="24">Choose the 24″ · $159</button>
+        <div class="ph">
+          <img src="assets/snow-cottage.jpg" alt="24 inch gingerbread in a mermaid tail on a snowy path beside a cottage doorway" loading="lazy">
+          <span class="badge">24″</span><span class="chip">$159</span>
+        </div>
+        <div class="body">
+          <p class="for">Best for porches and doorways</p>
+          <div class="stats"><div><b>23″</b><span>tall</span></div><div><b>15.3″</b><span>wide</span></div><div><b>7.3 lb</b><span>weight</span></div></div>
+          <ul class="best"><li>Porches, doorways and patios</li><li>Tight corners and entryways</li><li>Light enough to carry in and out</li></ul>
+          <button class="cta" type="button" data-pick="24">Choose the 24″ · $159</button>
+        </div>
       </article>
       <article class="sizecard" id="card30">
-        <img src="assets/cottage-night.jpg" alt="30 inch gingerbread pair at the steps of a brick cottage with a lit roofline at night" width="700" height="980" loading="lazy">
-        <h3>30″</h3>
-        <p class="dim">29.5″ tall · 19″ wide · 10.1 lb</p>
-        <ul class="best"><li>Gardens and bigger yards</li><li>Seen from the street</li><li>Matching 30″ outfits available</li></ul>
-        <button class="cta ghost" type="button" data-pick="30">Choose the 30″ · $199</button>
+        <div class="ph">
+          <img src="assets/cottage-night.jpg" alt="30 inch gingerbread pair at the steps of a brick cottage with a lit roofline at night" loading="lazy">
+          <span class="badge">30″</span><span class="chip">$199</span>
+        </div>
+        <div class="body">
+          <p class="for">Best for yards and gardens</p>
+          <div class="stats"><div><b>29.5″</b><span>tall</span></div><div><b>19″</b><span>wide</span></div><div><b>10.1 lb</b><span>weight</span></div></div>
+          <ul class="best"><li>Gardens and bigger yards</li><li>Seen from the street</li><li>Matching 30″ outfits available</li></ul>
+          <button class="cta ghost" type="button" data-pick="30">Choose the 30″ · $199</button>
+        </div>
       </article>
     </div>
     <p class="cap" style="margin-top:18px">Accessories are sized to match: use 24″ outfits on the 24″ gingerbread and 30″ outfits on the 30″.</p>
