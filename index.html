@@ -538,6 +538,30 @@ footer.site .fq{line-height:1.4}
 .sizecard .cta{margin-top:auto}
 .sizecard:hover:not(.sel){transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
 @media (max-width:640px){.sizecard .for{margin-left:0;margin-top:-4px}.sizecard .badge{bottom:-18px}.sizecard .body{padding-top:26px}}
+
+/* ---- v9: specs + FAQ restructure ---- */
+#details .wrap{display:block}
+.spec-card{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);background:#fff;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+@media (max-width:760px){.spec-card{grid-template-columns:minmax(0,1fr)}}
+.spec-fig{margin:0;background:var(--pink-soft);border-right:2px solid var(--ink);padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px;justify-content:center}
+@media (max-width:760px){.spec-fig{border-right:0;border-bottom:2px solid var(--ink)}}
+.spec-fig img{width:100%;max-width:210px;height:auto;aspect-ratio:910/1167;border:2px solid var(--ink);border-radius:4px;background:#fff;padding:0;margin:0}
+.spec-fig figcaption{font-size:13px;color:var(--ink-soft);text-align:center}
+.spec-card .specs{border-top:0;padding:6px 26px}
+.spec-card .specs div{grid-template-columns:140px 1fr;padding:15px 0}
+.spec-card .specs div:last-child{border-bottom:0}
+.spec-card .specs dt{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft)}
+.spec-card .specs dd{font-weight:600}
+.faq-head{margin:56px 0 22px}
+.faq{columns:2;column-gap:20px}
+@media (max-width:860px){.faq{columns:1}}
+.faq details{break-inside:avoid;border:2px solid var(--ink);border-radius:6px;background:#fff;margin-bottom:14px;padding:0 18px}
+.faq details:first-of-type{border-top:2px solid var(--ink)}
+.faq details[open]{box-shadow:4px 4px 0 var(--purple);border-color:var(--purple)}
+.faq summary{padding:16px 40px 16px 0;font-size:16px}
+.faq summary::after{content:"+";right:0;width:26px;height:26px;display:grid;place-items:center;background:var(--pink);border:2px solid var(--ink);border-radius:3px;font-size:18px;font-weight:700;color:var(--ink)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 18px}
 </style>
 </head>
 <body>
@@ -812,9 +836,13 @@ footer.site .fq{line-height:1.4}
 
 <!-- DETAILS -->
 <section id="details">
-  <div class="wrap two">
-    <div>
-      <div class="sec-head" style="margin-bottom:22px"><h2>Specs</h2></div>
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:22px"><h2>Specs</h2></div>
+    <div class="spec-card">
+      <figure class="spec-fig">
+        <img src="assets/dims-24-crop.jpg" alt="Measurement drawing of the 24 inch gingerbread: 23 inches tall, 15.3 inches wide, 0.68 inches deep" loading="lazy">
+        <figcaption>24″ shown. The 30″ is 29.5″ tall and 19″ wide.</figcaption>
+      </figure>
       <dl class="specs">
         <div><dt>Material</dt><dd>Galvanized steel, powder-coated finish</dd></div>
         <div><dt>24″ size</dt><dd>23″ tall × 15.3″ wide, 7.3 lb</dd></div>
@@ -824,11 +852,11 @@ footer.site .fq{line-height:1.4}
         <div><dt>Accessories</dt><dd>Magnetic attachment points, no tools</dd></div>
         <div><dt>Use</dt><dd>Outdoor and indoor display</dd></div>
       </dl>
-      <img class="specs-img" src="assets/dims-24-crop.jpg" alt="Measurement drawing of the 24 inch gingerbread: 23 inches tall, 15.3 inches wide, 0.68 inches deep" loading="lazy">
     </div>
-    <div>
-      <div class="sec-head" style="margin-bottom:22px"><h2>Questions we get a lot</h2></div>
-      <details><summary>Can it stay outside in rain and snow?</summary><p>Yes. It is galvanized steel with a powder-coated finish made for seasonal weather. You can also display it indoors.</p></details>
+
+    <div class="sec-head faq-head"><h2>Questions we get a lot</h2><p>Still stuck? Text us at 407.205.8717.</p></div>
+    <div class="faq">
+      <details open><summary>Can it stay outside in rain and snow?</summary><p>Yes. It is galvanized steel with a powder-coated finish made for seasonal weather. You can also display it indoors.</p></details>
       <details><summary>How do I set it up?</summary><p>Setup is quick and no tools are needed. Your box includes everything you need. Place it, plug it in, and add accessories if you like.</p></details>
       <details><summary>How do the magnetic accessories attach?</summary><p>Each gingerbread has built-in magnetic attachment points. Accessories place on and lift off without tools.</p></details>
       <details><summary>Can I use more than one accessory at a time?</summary><p>Yes. Mix pieces from different spots, like a hat, a bow and a skirt. Accessories that share a spot, like two hats, are swapped rather than worn together.</p></details>
