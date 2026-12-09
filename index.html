@@ -683,6 +683,13 @@ footer.site .fq{line-height:1.4}
 
 /* ---- v19: header gutter ---- */
 .site-row{padding-left:var(--gutter);padding-right:var(--gutter)}
+
+/* ---- v20: swipe hint + timeline align ---- */
+.swipe{display:none}
+@media (max-width:760px){.swipe{display:flex;justify-content:flex-end;gap:6px;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--purple-deep)}.swipe span{animation:nudge 1.4s ease-in-out infinite}}
+@keyframes nudge{50%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.swipe span{animation:none}}
+.dtrack li{align-content:start}
 </style>
 </head>
 <body>
@@ -836,6 +843,7 @@ footer.site .fq{line-height:1.4}
       <h2>Why not just buy an inflatable?</h2>
       <p>Inflatables sag by day and need a blower all night. Plastic fades and plywood warps. Here is the plain comparison.</p>
     </div>
+    <p class="swipe" aria-hidden="true">Swipe to compare <span>→</span></p>
     <div class="vs" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
       <table>
         <thead>
